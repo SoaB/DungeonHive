@@ -1,7 +1,7 @@
-package game
+package dungeon
 
 import (
-	. "DungeonHive/config"
+	. "DungeonHive/pkg/config"
 )
 
 // neighbours 儲存一個格子八個方向的牆壁狀態。
@@ -109,7 +109,7 @@ func wallTileID(m *[GridSize][GridSize]int, x, y int) int {
 	return fallbackTileID[mask]
 }
 
-// Build 將原始地圖轉換成 tile ID 地圖。
+// BuildTileMap 將原始地圖轉換成 tile ID 地圖。
 // 回傳的二維陣列與輸入等大，每格存放對應的 tile ID。
 func BuildTileMap(rawMap *[GridSize][GridSize]int, tileMap *[GridSize][GridSize]int) {
 	for y := 0; y < GridSize; y++ {

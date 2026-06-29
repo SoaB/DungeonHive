@@ -1,7 +1,7 @@
 package main
 
 import (
-	"DungeonHive/game"
+	"DungeonHive/internal/game"
 	"log"
 
 	"github.com/hajimehoshi/ebiten/v2"

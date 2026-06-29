@@ -26,8 +26,12 @@ type TileType int
 type DirType int
 
 const (
-	DirUP    DirType = 0
-	DirDOWN  DirType = 1
-	DirLEFT  DirType = 2
-	DirRIGHT DirType = 3
+	DirUP       DirType = 0
+	DirDOWN     DirType = 1
+	DirLEFT     DirType = 2
+	DirRIGHT    DirType = 3
+	DirUPLEFT   DirType = 4
+	DirUPRIGHT  DirType = 5
+	DirDOWNLEFT DirType = 6
+	DirDOWNRIGHT DirType = 7
 )

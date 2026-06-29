@@ -1,7 +1,7 @@
-package utils
+package pathfinding
 
 import (
-	. "DungeonHive/config"
+	. "DungeonHive/pkg/config"
 )
 
 // Grid 使用固定陣列，避免 [][]int 動態配置

@@ -1,7 +1,7 @@
 package renderer
 
 import (
-	cf "DungeonHive/config"
+	cf "DungeonHive/pkg/config"
 
 	"github.com/hajimehoshi/ebiten/v2"
 )

@@ -1,7 +1,7 @@
-package utils
+package pathfinding
 
 import (
-	. "DungeonHive/config"
+	. "DungeonHive/pkg/config"
 	"container/heap"
 )
 

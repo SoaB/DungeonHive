@@ -1,8 +1,8 @@
-package game
+package dungeon
 
 import (
-	. "DungeonHive/config"
-	"DungeonHive/utils"
+	. "DungeonHive/pkg/config"
+	"DungeonHive/internal/pathfinding"
 )
 
 // ConnectRooms 用 Prim MST 決定房間連接順序，
@@ -58,7 +58,7 @@ func primNextEdge(rooms []Room, connected []bool) (int, int) {
 // carveCorridor 以 A* 找路並逐格挖開，形成 1 格寬通道。
 func carveCorridor(m *[GridSize][GridSize]int, mapW, mapH int, start, end Point, r1, r2 Room) {
 	costFn := makeCostFn(m, mapW, mapH, r1, r2)
-	path := utils.Search(start, end, costFn)
+	path := pathfinding.Search(start, end, costFn)
 	if path == nil {
 		return
 	}
@@ -73,7 +73,7 @@ func carveCorridor(m *[GridSize][GridSize]int, mapW, mapH int, start, end Point,
 //   - 3x3 範圍內碰到其他房間的地板 → 代價 100（高代價繞道）
 //   - 走既有通道        → 代價 1
 //   - 挖新牆壁          → 代價 2
-func makeCostFn(m *[GridSize][GridSize]int, mapW, mapH int, r1, r2 Room) utils.CostFunc {
+func makeCostFn(m *[GridSize][GridSize]int, mapW, mapH int, r1, r2 Room) pathfinding.CostFunc {
 	return func(next Point) int {
 		// 邊界：留 2 格緩衝避免緊貼地圖邊緣
 		if next.X < 2 || next.X >= mapW-2 || next.Y < 2 || next.Y >= mapH-2 {
